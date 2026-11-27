@@ -32,11 +32,11 @@ Tick a box and commit after each finished step. Push only where marked. Not depl
 
 ## Steps
 - [x] 0. Write this worklist; check facts against the app.
-- [ ] 1. Demo content generator in `tools/` + scratch clone + window size + prefs backup; import demo sets ("Bedtime", "Car trips", "Big kids").
-- [ ] 2. Capture screenshots, English UI: empty set, playlist editor, Kids Mode NFC screen, Kids Mode panel (3 options), card-list Kids Mode (idle + playing), audio-buttons Kids Mode, couple sheet with QR, join/scan screen, coupled set icon / sync snackbar, podcast + music-server sheets, recorder in card list.
+- [x] 1. Demo content generator in `tools/` + scratch clone + window size + prefs backup; import demo sets ("Bedtime", "Car trips", "Big kids").
+- [x] 2. Capture screenshots, English UI: empty set, playlist editor, Kids Mode NFC screen, Kids Mode panel (3 options), card-list Kids Mode (idle + playing), audio-buttons Kids Mode, couple sheet with QR, join/scan screen, coupled set icon / sync snackbar, podcast + music-server sheets, recorder in card list.
 - [ ] 2b. Same shots with German UI (debug language picker in Extras). Restore prefs. Note failed shots here.
-- [ ] 3. CSS (`.journeys` grid, `.shot` figure) + English index (main flow, `#how-it-works`) + 4 journey pages + tour redirect.
-- [ ] 4. English privacy + terms drafts (coupling section, camera, Wi-Fi permissions, Ko-fi/F-Droid, GPL source, last-updated date).
+- [x] 3. CSS (`.journeys` grid, `.shot` figure) + English index (main flow, `#how-it-works`) + 4 journey pages + tour redirect.
+- [x] 4. English privacy + terms drafts (coupling section, camera, Wi-Fi permissions, Ko-fi/F-Droid, GPL source, last-updated date).
 - [ ] 5. German pages (index, journeys, tour redirect) + German privacy/terms → **STOP: user reviews German legal text.**
 - [ ] 6. Spanish pages (+ legal).
 - [ ] 7. French pages (+ legal).
@@ -47,7 +47,18 @@ Tick a box and commit after each finished step. Push only where marked. Not depl
 - No single tall portrait shots on the pages. Each journey gets 1–2 **landscape storyboards** (2:1, 1600×800 WebP) made by `tools/compose_shots.py`: 2–3 phones side by side in a simple frame, background = blurred darkened shot. Shots keep their 19.5:9 portrait aspect inside.
 - Password: only the password explanation shows the default-lock hint (`password-settings`, `kids-default-lock`); all other shots have a password preset.
 
+## How to rebuild
+- Pages: edit `content/{lang}/*.html`, then `python3 tools/build_site.py` (writes `site/{lang}/*.html` + `site/sitemap.xml`). Never edit `site/{lang}/*.html` by hand (except `tour.html` redirects).
+- Shots: scratch clone of `../lauti` + `integration_test/site_shots_test.dart` (kept in the session scratchpad; copy into `tools/` if it should survive), then `python3 tools/make_storyboards.py <shots dir>`.
+
+## Review points for the user (legal, step 5)
+- Terms §3 used to forbid modifying/redistributing: conflicts with GPL-3.0-or-later. Draft now defers to the GPL.
+- Terms §1/§5 and privacy §7.3: Apple App Store dropped (not released there?), Google Play + F-Droid + Ko-fi added.
+- Privacy §7.3: what Ko-fi passes to creators (name, message, e-mail?) — please check.
+- Privacy §6.2 (new): coupling, camera, local-network server, mDNS.
+
 ## Follow-ups (outside this pass)
+- Store texts also claim per-set "playback order and repeat mode": there is no repeat mode, shuffle is per card.
 - **App bug:** `SubsonicCoverCache.storeLocalCover` races when the same embedded cover is extracted in parallel (both write the same `.part`, the second rename fails → item gets no cover → card shows the placeholder). Happens on import and when adding several tracks of one album. Fix: dedupe in-flight stores per id (like `coverFile`'s `_inFlight`) or unique part names. Screenshot test pre-extracts sequentially as a workaround.
 - Store texts in `../lauti/fastlane/metadata/android/*/full_description.txt` still say "no screen" and omit coupling/card list.
 - Existing store screenshots show real podcast covers (Die Maus etc.); consider replacing with the demo shots.

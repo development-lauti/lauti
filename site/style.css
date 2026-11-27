@@ -71,3 +71,21 @@ h3 { font-size: 1.05rem; margin: 1.5rem 0 .25rem; }
 footer.site { border-top: 1px solid var(--border); color: var(--muted); font-size: .9rem; }
 footer.site .wrap { padding-top: 1.25rem; padding-bottom: 1.5rem; }
 footer.site a { color: var(--muted); }
+
+/* Journey tiles on the overview */
+.journeys { list-style: none; padding: 0; margin: 1rem 0 2rem; display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+.journeys a { display: flex; flex-direction: column; gap: .25rem; height: 100%; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: .9rem 1rem; color: var(--fg); text-decoration: none; }
+.journeys a:hover { border-color: var(--accent); }
+.journeys strong { color: var(--accent); }
+.journeys span { color: var(--muted); font-size: .95rem; }
+
+/* Landscape storyboards (phones side by side); wider than the text column */
+figure.shots { margin: 1.5rem 0 2rem; }
+figure.shots img { display: block; width: 100%; border-radius: 14px; border: 1px solid var(--border); }
+figure.shots figcaption { color: var(--muted); font-size: .9rem; margin-top: .5rem; text-align: center; }
+@media (min-width: 60rem) { figure.shots { margin-left: -6rem; margin-right: -6rem; } }
+
+ol.flow { padding-left: 1.3rem; }
+ol.flow li { margin-bottom: .4rem; }
+nav.more { border-top: 1px solid var(--border); margin-top: 2.5rem; }
+nav.more h2 { font-size: 1.05rem; }

@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lauti – Privacy Policy</title>
+<title>Privacy Policy – Lauti</title>
 <meta name="google-site-verification" content="Bdhj66cP785EplaKUHLdHpHV86NLX4GhhdYLxw7EWDc" />
 <meta name="description" content="Privacy policy for the Lauti app.">
+<link rel="canonical" href="https://development-lauti.github.io/lauti/en/privacy.html">
 <link rel="icon" href="../assets/favicon.png">
 <link rel="stylesheet" href="../style.css">
-<link rel="alternate" hreflang="en" href="../en/privacy.html">
-<link rel="alternate" hreflang="de" href="../de/privacy.html">
-<link rel="alternate" hreflang="es" href="../es/privacy.html">
-<link rel="alternate" hreflang="fr" href="../fr/privacy.html">
-<link rel="alternate" hreflang="x-default" href="../en/privacy.html">
+<link rel="alternate" hreflang="en" href="https://development-lauti.github.io/lauti/en/privacy.html">
+<link rel="alternate" hreflang="de" href="https://development-lauti.github.io/lauti/de/privacy.html">
+<link rel="alternate" hreflang="es" href="https://development-lauti.github.io/lauti/es/privacy.html">
+<link rel="alternate" hreflang="fr" href="https://development-lauti.github.io/lauti/fr/privacy.html">
+<link rel="alternate" hreflang="x-default" href="https://development-lauti.github.io/lauti/en/privacy.html">
 </head>
 <body>
 <header class="site"><div class="wrap">
   <a class="brand" href="./"><img src="../assets/icon-256.png" alt="">Lauti</a>
   <nav class="main" aria-label="Main">
     <a href="./">Overview</a>
-    <a href="tour.html">Tour</a>
     <a href="privacy.html" aria-current="page">Privacy</a>
     <a href="terms.html">Terms</a>
   </nav>
@@ -28,8 +28,8 @@
   </nav>
 </div></header>
 <main><div class="wrap">
-  <h1>Privacy Policy for Lauti</h1>
-  <p>Last updated: October 4, 2026</p>
+<h1>Privacy Policy for Lauti</h1>
+  <p>Last updated: November 27, 2026</p>
   <p class="note">This is a translation. The <a href="../de/privacy.html" hreflang="de">German version</a> is the authoritative text.</p>
   <p>This privacy policy explains which data is processed when you use the <strong>Lauti</strong> app and how it is handled.</p>
   <h2>1. Controller</h2>
@@ -47,6 +47,7 @@
     <li>Simple usage counters (total number of cards played, total playback time, and the sum of voluntarily donated amounts), which are only displayed in the app</li>
     <li>The four-digit parent password for leaving Kids Mode and app settings (e.g. onboarding progress, the "Keep songs on device" option, the optional screen lock of Kids Mode), each stored on the device via <code>shared_preferences</code></li>
     <li>When using a music server: credentials as well as cached songs and cover images (see section 7.2)</li>
+    <li>For coupled sets: a randomly generated key pair identifying this device, the key of each coupled set, the identifiers of the coupled devices and the version state of the set (see section 6.2)</li>
   </ul>
   <p>This data stays on the device until you delete it in the app or uninstall the app.</p>
 
@@ -54,16 +55,27 @@
   <p>Lauti uses your device's NFC interface to detect NFC cards/tags. Only the tag's technical serial number (UID) is read and assigned locally to a playlist you created. No personal data is stored on or read from the tags, and the UID is not transmitted to third-party servers or to the provider.</p>
 
   <h2>4. Access to local media files</h2>
-  <p>To add your own audio files (e.g. audio dramas) to a playlist, the app needs access to your device's local storage or media library (Android permissions <code>READ_MEDIA_AUDIO</code> / <code>READ_EXTERNAL_STORAGE</code>). The selected files are played exclusively locally; these files are not uploaded.</p>
+  <p>To add your own audio files (e.g. audio dramas) to a playlist, the app needs access to your device's local storage or media library (Android permissions <code>READ_MEDIA_AUDIO</code> / <code>READ_EXTERNAL_STORAGE</code>). The selected files are played exclusively locally; these files are not uploaded. If a file contains an embedded cover image, the app reads it and stores a copy locally to show it on the card.</p>
 
   <h2>5. Microphone and voice recordings</h2>
   <p>For the "Record" media type (voice messages), the app requires the <code>RECORD_AUDIO</code> permission. A recording is only started when it is explicitly triggered in Kids Mode via the record button (which is only visible if the set's audio control is enabled). The recording is <strong>saved as a file locally on the device</strong> and played back when the associated card is attached. Recordings are <strong>not transmitted</strong> to the provider or to third parties, and nothing is recorded in the background. Recordings may contain children's voices; they are deleted when you delete the associated card or entry, or uninstall the app. You can revoke the permission at any time in the system settings; the other functions of the app are unaffected.</p>
 
-  <h2>6. Export, import and sharing of sets</h2>
+  <h2>6. Export, import, sharing and coupling of sets</h2>
+  <h3>6.1 Export and import</h3>
   <p>You can export card sets as a file (<code>.lauti</code>, an archive containing card data, playlists and the local audio files or recordings they include), import them, and pass them on via your operating system's share function. The file is handed over solely by you to the destination you choose (e.g. a messenger app or cloud storage); Lauti itself does not transmit it to any server. The privacy policy of the chosen destination app applies to its processing. Credentials for your music server are not part of the export. Please note that included voice recordings and RSS feed URLs are shared along with it.</p>
 
+  <h3>6.2 Coupling sets between devices</h3>
+  <p>You can optionally couple a set with other devices (e.g. the phone of the other parent or the grandparents), so that changes are synchronized. Coupling works <strong>only within the same local network (Wi-Fi)</strong> and directly between the devices; there is no server of the provider and no transmission via the internet.</p>
+  <ul>
+    <li><strong>Pairing:</strong> the device that shows the couple code displays it as a QR code (or as text to copy). The code is valid once and only while it is displayed. Joining requires your explicit approval on the showing device. To scan the code, the app uses the device camera (permission <code>CAMERA</code>); the image is processed only on the device and not stored or transmitted. You can also paste the code instead.</li>
+    <li><strong>Discovery and transfer:</strong> while the app is open and a set is coupled (or a join is in progress), the app runs a small server in the local network and announces itself there via mDNS/DNS-SD (service <code>_lauti._tcp</code>, with a random device identifier). For this it uses the permissions <code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>, <code>ACCESS_WIFI_STATE</code> and <code>CHANGE_WIFI_MULTICAST_STATE</code>. Other devices in the same network can see this announcement; the content itself is only exchanged with approved devices.</li>
+    <li><strong>Transmitted data:</strong> the set's settings, card identifiers (UIDs), playlist names and entries, the audio files and voice recordings it contains and cover images extracted from local files. Everything is <strong>end-to-end encrypted</strong> with a key known only to the coupled devices. Songs from a music server are not transmitted; each device loads them from its own server. Playback counters and history are not transmitted.</li>
+    <li><strong>Ending:</strong> "Uncouple" stops the exchange; the set remains on the device. The remaining devices switch to a new key.</li>
+  </ul>
+  <p>Coupled devices can see and change the coupled set, including its voice recordings. Only couple with devices of people you trust.</p>
+
   <h2>7. Internet connections</h2>
-  <p>The app requires the <code>INTERNET</code> permission, which is used exclusively for the following functions that you configure or trigger yourself. The provider of the app does not operate any server to which app data is transmitted, and no analytics, tracking or advertising services are used.</p>
+  <p>The app requires the <code>INTERNET</code> permission, which is used exclusively for the following functions that you configure or trigger yourself, and for coupling sets in the local network (section 6.2). The provider of the app does not operate any server to which app data is transmitted, and no analytics, tracking or advertising services are used.</p>
 
   <h3>7.1 RSS / podcast feeds</h3>
   <p>When you add an RSS feed (e.g. a podcast) to a playlist, the app retrieves the feed URL you provided, the audio files it contains and the cover image specified in the feed directly from the respective feed provider. For technical reasons, connection data (e.g. your IP address) is transmitted to the operator of that feed or server. The privacy policy of the respective feed provider applies; the provider of Lauti has no influence on it.</p>
@@ -78,8 +90,9 @@
   <p>With each request, the password is sent to the music server not in plain text but as a salted hash. The operator of the music server you configured is responsible for processing your data on that server.</p>
   <p><strong>Cache:</strong> Played songs may be stored as files in the app's private storage on your device for offline use; if the "Keep songs on device" option is enabled, all songs on your cards are downloaded. Cover images (album or podcast covers) are downloaded the first time they are displayed and stored locally. Files that are no longer used are deleted automatically when the corresponding entry, card or set is removed. These files do not leave the device.</p>
 
-  <h3>7.3 In-app purchases (support/donation function)</h3>
-  <p>For voluntary one-time support payments, the app uses the in-app purchase interfaces of Google Play or the Apple App Store (permission <code>com.android.vending.BILLING</code>). Payment processing is handled entirely by Google or Apple; Lauti only receives a confirmation that the purchase was completed, but no payment or account data. Locally, the app remembers the amount and time of the purchase in order to show a thank-you message and to count the total support. The privacy policies of Google or Apple apply in addition.</p>
+  <h3>7.3 Support / donations</h3>
+  <p><strong>Version from Google Play:</strong> for voluntary one-time support payments, the app uses the in-app purchase interface of Google Play (permission <code>com.android.vending.BILLING</code>). Payment processing is handled entirely by Google; Lauti only receives a confirmation that the purchase was completed, but no payment or account data. Locally, the app remembers the amount and time of the purchase in order to show a thank-you message and to count the total support. Google's privacy policy applies in addition.</p>
+  <p><strong>Version from F-Droid and website:</strong> the "Support Lauti" button opens the page <a href="https://ko-fi.com/development_lauti" rel="noopener">ko-fi.com/development_lauti</a> in your browser. The app itself transmits no data for this. If you donate there, Ko-fi and the payment provider you choose there process your data under their own privacy policies; the provider of Lauti only receives the information that Ko-fi passes on to recipients of donations (e.g. the amount, the name and message you enter there and, depending on Ko-fi's settings, your e-mail address).</p>
 
   <h2>8. Background playback, screen and kiosk function</h2>
   <p>So that playback continues while the screen is locked, the app uses a foreground service for media playback (permissions <code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code>) together with a media notification, as well as <code>WAKE_LOCK</code> to keep the device from going to sleep during playback or in Kids Mode. <code>MODIFY_AUDIO_SETTINGS</code> is used to control the playback volume. Optionally, Kids Mode can use Android's screen pinning ("kiosk mode") to make it harder to leave the app. No data is collected or transmitted in the process.</p>
@@ -106,6 +119,7 @@
   <p>For privacy questions, please contact: <a href="mailto:development.lauti@gmail.com">development.lauti@gmail.com</a></p>
 </div></main>
 <footer class="site"><div class="wrap">
+  Lauti is a labor of love, actively developed and improved. Feedback and suggestions are always welcome:
   <a href="mailto:development.lauti@gmail.com">development.lauti@gmail.com</a> · <a href="https://ko-fi.com/development_lauti" rel="noopener">Support Lauti on Ko-fi</a>
 </div></footer>
 </body>
