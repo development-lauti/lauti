@@ -74,8 +74,10 @@ footer.site a { color: var(--muted); }
 
 /* Journey tiles on the overview */
 .journeys { list-style: none; padding: 0; margin: 1rem 0 2rem; display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
-.journeys a { display: flex; flex-direction: column; gap: .25rem; height: 100%; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: .9rem 1rem; color: var(--fg); text-decoration: none; }
-.journeys a:hover { border-color: var(--accent); }
+.journeys a { display: flex; flex-direction: column; height: 100%; overflow: hidden; background: var(--card); border: 1px solid var(--border); border-radius: 12px; color: var(--fg); text-decoration: none; transition: transform .15s, box-shadow .15s, border-color .15s; }
+.journeys a:hover, .journeys a:focus-visible { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,.18); }
+.journeys img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 7; object-fit: cover; object-position: top; border-bottom: 1px solid var(--border); }
+.journeys .txt { display: flex; flex-direction: column; gap: .25rem; padding: .8rem 1rem .9rem; }
 .journeys strong { color: var(--accent); }
 .journeys span { color: var(--muted); font-size: .95rem; }
 

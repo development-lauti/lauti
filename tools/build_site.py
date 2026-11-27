@@ -70,7 +70,8 @@ def render(lang, slug, meta, body, guides, slugs):
     u = UI[lang]
     if "<!-- guides -->" in body:
         tiles = "\n".join(
-            f'    <li><a href="{g}.html"><strong>{html.escape(m["title"])}</strong><span>{html.escape(m["guide"])}</span></a></li>'
+            f'    <li><a href="{g}.html"><img src="../assets/shots/{lang}/{g}.webp" alt="" width="1600" height="800" loading="lazy">'
+            f'<div class="txt"><strong>{html.escape(m["title"])}</strong><span>{html.escape(m["guide"])}</span></div></a></li>'
             for g, m in guides)
         body = body.replace("<!-- guides -->", f'<ul class="journeys">\n{tiles}\n  </ul>')
     if "<!-- other-guides -->" in body:
