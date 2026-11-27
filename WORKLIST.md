@@ -37,10 +37,10 @@ Tick a box and commit after each finished step. Push only where marked. Not depl
 - [x] 2b. Same shots with German UI (+ es, fr UI with English demo content) (debug language picker in Extras). Restore prefs. Note failed shots here.
 - [x] 3. CSS (`.journeys` grid, `.shot` figure) + English index (main flow, `#how-it-works`) + 4 journey pages + tour redirect.
 - [x] 4. English privacy + terms drafts (coupling section, camera, Wi-Fi permissions, Ko-fi/F-Droid, GPL source, last-updated date).
-- [ ] 5. German pages (index, journeys, tour redirect) + German privacy/terms → **STOP: user reviews German legal text.**
-- [ ] 6. Spanish pages (+ legal).
-- [ ] 7. French pages (+ legal).
-- [ ] 8. sitemap.xml, robots.txt, per-page descriptions; link/asset checker script.
+- [x] 5. German pages (index, journeys, tour redirect) + German privacy/terms → **STOP: user reviews German legal text.** (approved 2026-11-27)
+- [x] 6. Spanish pages (+ legal).
+- [x] 7. French pages (+ legal).
+- [x] 8. sitemap.xml, per-page descriptions; link/asset checker `tools/check_site.py` (no robots.txt: only read at the domain root).
 - [ ] 9. Local verification (http.server, all URLs 200, no broken links, 390px + 1280px renders, light/dark) → **push only with user OK** → check Actions run (re-run if deploy-pages flakes) and live URLs → user submits sitemap in Search Console.
 
 ## Image layout (decided 2026-11-27)

@@ -77,6 +77,8 @@ def render(lang, slug, meta, body, guides, slugs):
         links = " · ".join(f'<a href="{g}.html">{html.escape(m["title"])}</a>' for g, m in guides if g != slug)
         body = body.replace("<!-- other-guides -->",
                             f'<nav class="more" aria-label="{u["other"]}"><h2>{u["other"]}</h2><p>{links} · <a href="./">{u["overview"]}</a></p></nav>')
+    # Storyboards are small on phones: link each to its full-size image.
+    body = re.sub(r'(<figure class="shots">\s*)(<img src="([^"]+)"[^>]*>)', r'\1<a href="\3">\2</a>', body)
     title = meta["title"] if slug == "index" and "Lauti" in meta["title"] else f'{meta["title"]} – Lauti'
     alt = "\n".join(f'<link rel="alternate" hreflang="{l}" href="{page_url(l, slug)}">' for l in LANGS if slug in slugs[l])
     alt += f'\n<link rel="alternate" hreflang="x-default" href="{page_url("en", slug)}">'

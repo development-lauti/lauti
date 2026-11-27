@@ -5,21 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lauti – Pose une carte, écoute une histoire</title>
 <meta name="google-site-verification" content="Bdhj66cP785EplaKUHLdHpHV86NLX4GhhdYLxw7EWDc" />
-<meta name="description" content="Pose une carte, écoute une histoire. Lecteur audio sans écran pour enfants, grâce au NFC.">
+<meta name="description" content="Lauti transforme des cartes NFC en boutons de lecture pour les histoires, la musique et les podcasts de votre enfant. Gratuite, open source, sans publicité ni pistage.">
+<link rel="canonical" href="https://development-lauti.github.io/lauti/fr/">
 <link rel="icon" href="../assets/favicon.png">
 <link rel="stylesheet" href="../style.css">
-<link rel="alternate" hreflang="en" href="../en/">
-<link rel="alternate" hreflang="de" href="../de/">
-<link rel="alternate" hreflang="es" href="../es/">
-<link rel="alternate" hreflang="fr" href="../fr/">
-<link rel="alternate" hreflang="x-default" href="../en/">
+<link rel="alternate" hreflang="en" href="https://development-lauti.github.io/lauti/en/">
+<link rel="alternate" hreflang="de" href="https://development-lauti.github.io/lauti/de/">
+<link rel="alternate" hreflang="es" href="https://development-lauti.github.io/lauti/es/">
+<link rel="alternate" hreflang="fr" href="https://development-lauti.github.io/lauti/fr/">
+<link rel="alternate" hreflang="x-default" href="https://development-lauti.github.io/lauti/en/">
 </head>
 <body>
 <header class="site"><div class="wrap">
   <a class="brand" href="./"><img src="../assets/icon-256.png" alt="">Lauti</a>
   <nav class="main" aria-label="Principal">
     <a href="./" aria-current="page">Aperçu</a>
-    <a href="tour.html">Visite</a>
     <a href="privacy.html">Confidentialité</a>
     <a href="terms.html">Conditions</a>
   </nav>
@@ -28,47 +28,42 @@
   </nav>
 </div></header>
 <main><div class="wrap">
-  <div class="hero">
+<div class="hero">
     <div>
       <h1>Pose une carte, écoute une histoire.</h1>
-      <p class="lead">Lauti transforme n'importe quelle carte NFC en bouton de lecture pour les histoires, la musique et les podcasts préférés de votre enfant. Pas d'écran, pas de menus, pas de publicité : il suffit de poser une carte et d'écouter.</p>
+      <p class="lead">Lauti transforme n'importe quelle carte NFC en bouton de lecture pour les histoires, la musique et les podcasts préférés de votre enfant. Gratuite, open source, sans publicité et sans pistage.</p>
     </div>
   </div>
 
-  <h2>Comment ça marche</h2>
-  <p>Associez une carte ou un tag NFC physique à une liste de lecture. En Mode Enfants, poser une carte associée lance immédiatement la lecture, sans rien d'autre à toucher ni à parcourir. Les parents gèrent les cartes, les listes et les réglages dans la vue normale de l'app, protégée par un simple mot de passe à 4 boutons.</p>
+  <h2 id="how-it-works">Comment ça marche</h2>
+  <ol class="flow">
+    <li><strong>Scannez une carte.</strong> Approchez une carte ou un autocollant NFC du haut de votre téléphone. Elle apparaît comme carte dans votre set.</li>
+    <li><strong>Ajoutez de l'audio.</strong> Touchez la carte et ajoutez ce qu'elle doit lire : des fichiers audio du téléphone, un podcast, des morceaux de votre propre serveur de musique ou un message vocal que vous enregistrez.</li>
+    <li><strong>Démarrez le mode enfant.</strong> Donnez le téléphone à votre enfant. Chaque carte se lance dès qu'elle touche le téléphone. Rien d'autre n'est accessible, et vous quittez le mode enfant avec un code secret de quatre boutons.</li>
+  </ol>
+  <figure class="shots">
+    <a href="../assets/shots/fr/flow.webp"><img src="../assets/shots/fr/flow.webp" width="1600" height="800" alt="Trois écrans de téléphone : un set de cartes vide qui invite à scanner un tag NFC, la liste de lecture d'une carte avec trois pistes, et l'écran noir du mode enfant avec quatre boutons ronds." loading="lazy"></a>
+    <figcaption>Scannez une carte, ajoutez de l'audio, démarrez le mode enfant.</figcaption>
+  </figure>
 
-  <h2>Écouter sans écran</h2>
-  <p>Le Mode Enfants est un écran verrouillé en plein écran, sans distraction, où seul l'essentiel est visible. Les enfants peuvent choisir et lancer eux-mêmes leurs contenus audio, sans accès non surveillé à un téléphone ou une tablette.</p>
-
-  <h2>Sources audio flexibles</h2>
-  <ul class="features">
-    <li><strong>Fichiers locaux</strong> : ajoutez de l'audio déjà présent sur votre appareil</li>
-    <li><strong>Flux RSS / podcasts</strong> : lisez automatiquement le dernier épisode ou un épisode aléatoire</li>
-    <li><strong>Serveur de musique</strong> : connectez-vous à votre propre serveur compatible Subsonic (Navidrome, Airsonic, Gonic et autres) et écoutez votre bibliothèque personnelle en streaming</li>
-    <li><strong>Enregistreur</strong> : enregistrez vos propres messages vocaux, comme un petit mot du soir ou une histoire, directement en Mode Enfants (si les parents l’activent) ; la carte lit ensuite l’enregistrement</li>
-  </ul>
-
-  <h2>Organisez avec des sets</h2>
-  <p>Regroupez les cartes en sets thématiques (« Au coucher », « Trajets en voiture », « Apprendre »), chacun avec son propre volume maximal, son ordre de lecture (dans l'ordre ou aléatoire) et son mode de répétition.</p>
-
-  <h2>Contrôle parental</h2>
-  <ul>
-    <li>Mot de passe à 4 boutons pour quitter le Mode Enfants</li>
-    <li>Volume maximal par set, pour que le son ne soit jamais trop fort</li>
-    <li>Historique de lecture complet avec un top 5 hebdomadaire, pour toujours savoir ce qui a été écouté</li>
+  <h2>Trouvez votre chemin</h2>
+  <p>Lauti grandit avec votre famille. Choisissez ce qui vous convient :</p>
+<ul class="journeys">
+    <li><a href="little-kids.html"><strong>Écouter sans écran pour les petits</strong><span>Seulement des cartes, aucun écran pour jouer : le mode enfant avec volume limité et verrou parental.</span></a></li>
+    <li><a href="older-kids.html"><strong>Un lecteur simple pour les plus grands</strong><span>Un lecteur calme et minimaliste : les plus grands choisissent une carte à l&#x27;écran. Fonctionne sans NFC.</span></a></li>
+    <li><a href="several-phones.html"><strong>Un set sur plusieurs téléphones</strong><span>Les mêmes cartes à la maison et chez mamie : couplez un set entre téléphones sur votre Wi-Fi.</span></a></li>
+    <li><a href="own-audio.html"><strong>Votre audio, vos sources</strong><span>Fichiers audio, podcasts, votre propre serveur de musique et messages vocaux enregistrés.</span></a></li>
   </ul>
 
   <h2>Confidentialité dès la conception</h2>
-  <p>Lauti fonctionne entièrement hors ligne pour les fichiers locaux, sans compte, sans publicité et sans suivi ni analyse d'aucune sorte. Les données que vous créez (cartes, listes de lecture, historique) restent sur votre appareil. Internet n'est utilisé que si vous choisissez d'utiliser un flux de podcast, de connecter votre propre serveur de musique ou de faire un don volontaire dans l'app. <a href="privacy.html">Lire la politique de confidentialité complète.</a></p>
+  <p>Lauti ne nécessite aucun compte et ne contient ni publicité, ni pistage, ni outil d'analyse. Vos cartes, listes de lecture et historique restent sur votre téléphone. Lauti ne se connecte à Internet que pour ce que vous configurez vous-même : flux de podcasts, votre propre serveur de musique ou un don. Les téléphones couplés communiquent directement sur votre Wi-Fi. <a href="privacy.html">Lire la politique de confidentialité.</a></p>
 
-  <h2>À qui s'adresse Lauti</h2>
-  <p>Aux parents qui veulent donner à leurs enfants de l'autonomie avec les contenus audio, sans leur confier d'écran. Idéal pour les histoires du soir, les trajets en voiture, les moments calmes et pour donner le goût de l'écoute.</p>
-
-  <p><a href="tour.html">Faire la visite →</a></p>
+  <h2>Gratuite et open source</h2>
+  <p>Toutes les fonctions sont gratuites. Lauti est un logiciel libre sous licence GPL-3.0-or-later ; le code source est sur <a href="https://github.com/development-lauti/code" rel="noopener">GitHub</a>. Si Lauti fait plaisir à votre famille, vous pouvez soutenir son développement par un don ponctuel dans l'app ou sur <a href="https://ko-fi.com/development_lauti" rel="noopener">Ko-fi</a>.</p>
 </div></main>
 <footer class="site"><div class="wrap">
-  Lauti est conçue avec beaucoup d'amour et s'améliore en continu. Vos retours et suggestions sont toujours les bienvenus : <a href="mailto:development.lauti@gmail.com">development.lauti@gmail.com</a> · <a href="https://ko-fi.com/development_lauti" rel="noopener">Soutenir Lauti sur Ko-fi</a>
+  Lauti est conçue avec beaucoup d'amour et s'améliore en continu. Vos retours et suggestions sont toujours les bienvenus :
+  <a href="mailto:development.lauti@gmail.com">development.lauti@gmail.com</a> · <a href="https://ko-fi.com/development_lauti" rel="noopener">Soutenir Lauti sur Ko-fi</a>
 </div></footer>
 </body>
 </html>
