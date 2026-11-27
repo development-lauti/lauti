@@ -1,0 +1,47 @@
+# Worklist: website restructure (main flow + user journeys, new features, legal update)
+
+Resumable across sessions: say "continue WORKLIST.md" and pick the first unchecked box.
+Tick a box and commit after each finished step. Push only where marked. Not deployed (outside `site/`).
+
+## Goal
+- Front page per language explains the **main flow** (scan a card → add audio → start Kids Mode) and links to 4 journey subpages.
+- Journey subpages in en/de/es/fr (English slugs everywhere):
+  - `little-kids.html` — screen-free Kids Mode: controls "NFC cards" / "Audio buttons", max volume, shuffle/repeat, 4-button lock (default: tap left to right; own code under Menu → Settings → Kids Mode Password), Kiosk Mode, bedtime sets, History + Top 5.
+  - `older-kids.html` — "Card list" controls: always-dark minimal player, tap a card row (same as tapping the tag), player bar, record button for Recorder cards; works on phones without NFC (imported/coupled sets). Chosen in the set's Kids Mode panel (Controls / Volume) above the card list.
+  - `several-phones.html` — "Couple this Set" (⋮) → one-time QR code; other phone: "Join another phone's Set" → scan or paste; host approves ("Allow this phone to join?"); both on the same Wi-Fi, Lauti open on both; same physical cards needed; pull down / tap title icon to fetch changes; conflict → overwrite or uncouple; "Uncouple". Music-server songs come from each phone's own server. Alternative: "Share this Set" as `.lauti` file / "Import Set".
+  - `own-audio.html` — local files (embedded covers shown), podcasts/RSS (latest or random episode), music server (Subsonic: Navidrome, Airsonic, Gonic…; "Keep songs on device"), Recorder (voice messages recorded in Kids Mode).
+- `tour.html` → meta-refresh to `./#how-it-works`.
+- Every page: verification meta, own description, hreflang block, nav Overview · Privacy · Terms + lang switcher, footer (email + Ko-fi). Journey pages end with "Other guides".
+- `sitemap.xml` + `robots.txt`.
+- Privacy + terms updated in all 4 languages (German is binding → user reviews German before push).
+
+## Facts checked against the app (2026-11-27, app 1.0.0+59)
+- Manifest permissions: NFC, MODIFY_AUDIO_SETTINGS, READ_MEDIA_AUDIO, READ_EXTERNAL_STORAGE, INTERNET, RECORD_AUDIO, WAKE_LOCK, FOREGROUND_SERVICE(_MEDIA_PLAYBACK), **CAMERA** (QR scan, flutter_zxing, on device), **ACCESS_NETWORK_STATE, ACCESS_WIFI_STATE, CHANGE_WIFI_MULTICAST_STATE** (coupling/mDNS). Features nfc, camera, wifi optional. Play build adds BILLING.
+- Coupling: HTTP server on the local network only while Lauti is open and a set is coupled/joining; mDNS `_lauti._tcp` with device id (public key); everything sealed with the group key (AES-256-CTR + HMAC-SHA256); invite code one-time, approval needed; no internet relay, no provider server; device keypair in shared_preferences; received audio stored in app storage.
+- Donations: Play build = Google Play in-app (€1/2/5/10); F-Droid build = opens https://ko-fi.com/development_lauti in the browser.
+- Source: GPL-3.0-or-later, https://github.com/development-lauti/code. F-Droid submission pending (MR !59401) → say "coming to F-Droid" only if not yet live at publish time.
+- UI labels: see `../lauti/lib/l10n/app_{en,de,es,fr}.arb` (kidsModeControls*, textCoupleSet, textJoinCoupledSet, textShareSet, textImportSet, titleKioskMode, textMusicServer*, textRecordAudio).
+- The current site's tour says "Extras → Password": outdated.
+
+## Screenshots (Linux)
+- Scratch clone of `../lauti` in the session scratchpad; in the clone only: `linux/runner/my_application.cc` default size → ~412×892. Never run the app in `../lauti` for this (separate DB).
+- Back up `shared_preferences.json` (com.example.lauti; maybe in a snap sandbox) before, restore after. Check where Linux stores app documents/audio and clean up.
+- Demo content: original covers drawn with ImageMagick (no real shows/logos), generated tones via ffmpeg with titles, one with embedded cover. Generator in `tools/` (this repo, not deployed).
+- Capture with `xwininfo` + `import -window`; PNG ≤ ~120 KB into `site/assets/shots/{en,de}/`.
+
+## Steps
+- [x] 0. Write this worklist; check facts against the app.
+- [ ] 1. Demo content generator in `tools/` + scratch clone + window size + prefs backup; import demo sets ("Bedtime", "Car trips", "Big kids").
+- [ ] 2. Capture screenshots, English UI: empty set, playlist editor, Kids Mode NFC screen, Kids Mode panel (3 options), card-list Kids Mode (idle + playing), audio-buttons Kids Mode, couple sheet with QR, join/scan screen, coupled set icon / sync snackbar, podcast + music-server sheets, recorder in card list.
+- [ ] 2b. Same shots with German UI (debug language picker in Extras). Restore prefs. Note failed shots here.
+- [ ] 3. CSS (`.journeys` grid, `.shot` figure) + English index (main flow, `#how-it-works`) + 4 journey pages + tour redirect.
+- [ ] 4. English privacy + terms drafts (coupling section, camera, Wi-Fi permissions, Ko-fi/F-Droid, GPL source, last-updated date).
+- [ ] 5. German pages (index, journeys, tour redirect) + German privacy/terms → **STOP: user reviews German legal text.**
+- [ ] 6. Spanish pages (+ legal).
+- [ ] 7. French pages (+ legal).
+- [ ] 8. sitemap.xml, robots.txt, per-page descriptions; link/asset checker script.
+- [ ] 9. Local verification (http.server, all URLs 200, no broken links, 390px + 1280px renders, light/dark) → **push only with user OK** → check Actions run (re-run if deploy-pages flakes) and live URLs → user submits sitemap in Search Console.
+
+## Follow-ups (outside this pass)
+- Store texts in `../lauti/fastlane/metadata/android/*/full_description.txt` still say "no screen" and omit coupling/card list.
+- Existing store screenshots show real podcast covers (Die Maus etc.); consider replacing with the demo shots.
