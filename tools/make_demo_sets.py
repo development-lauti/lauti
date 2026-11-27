@@ -325,7 +325,7 @@ def main(out):
                                   "rssOption": "none", "url": ""})
                     sort = "inOrder"
                 for ti, t in enumerate(tracks):
-                    fn = f"{mid:03d}.mp3"
+                    fn = f"{lang}-{slug}-{mid:03d}.mp3"  # unique: the importer flattens names into one folder
                     mp3(tmp / fn, t, name, covers / f"{kind}.png")
                     zp = f"audio/{mid}_{fn}"
                     files.append((tmp / fn, zp))
