@@ -27,7 +27,8 @@ Tick a box and commit after each finished step. Push only where marked. Not depl
 - Scratch clone of `../lauti` in the session scratchpad; in the clone only: `linux/runner/my_application.cc` default size → ~412×892. Never run the app in `../lauti` for this (separate DB).
 - Back up `shared_preferences.json` (com.example.lauti; maybe in a snap sandbox) before, restore after. Check where Linux stores app documents/audio and clean up.
 - Demo content: original covers drawn with ImageMagick (no real shows/logos), generated tones via ffmpeg with titles, one with embedded cover. Generator in `tools/` (this repo, not deployed).
-- Capture with `xwininfo` + `import -window`; PNG ≤ ~120 KB into `site/assets/shots/{en,de}/`.
+- Capture: Flutter integration test in the scratch clone (`integration_test/site_shots_test.dart`) drives the real app on Linux by widget text, imports the demo sets with `LautiImporter.importSet`, sets `DebugLocale.locale`, and renders shots from a `RepaintBoundary` around `LautiApp` (sheets/dialogs included). Fake `PathProviderPlatform` + `SharedPreferences.setMockInitialValues` keep `~/Documents` and real prefs untouched.
+- **Shots are always portrait, phone aspect:** `tester.view.physicalSize = 1080×2340`, `devicePixelRatio = 2.625` (logical 411×891, 19.5:9); the runner window in the clone is also set to 411×891. The test asserts every PNG is 1080×2340 (fails otherwise). For the site they're downscaled to 540×1170 PNG/WebP ≤ ~120 KB into `site/assets/shots/{en,de}/`.
 
 ## Steps
 - [x] 0. Write this worklist; check facts against the app.
