@@ -26,16 +26,16 @@ EMAIL = "development.lauti@gmail.com"
 KOFI = "https://ko-fi.com/development_lauti"
 
 UI = {
-    "en": dict(nav="Main", lang="Language", overview="Overview", privacy="Privacy", terms="Terms",
+    "en": dict(nav="Main", lang="Language", install="Install", overview="Overview", privacy="Privacy", terms="Terms",
                kofi="Support Lauti on Ko-fi", guides="Guides", other="More guides",
                footer="Lauti is a labor of love, actively developed and improved. Feedback and suggestions are always welcome:"),
-    "de": dict(nav="Hauptmenü", lang="Sprache", overview="Übersicht", privacy="Datenschutz", terms="AGB",
+    "de": dict(nav="Hauptmenü", lang="Sprache", install="Installieren", overview="Übersicht", privacy="Datenschutz", terms="AGB",
                kofi="Lauti auf Ko-fi unterstützen", guides="Anleitungen", other="Weitere Anleitungen",
                footer="Lauti wird mit viel Liebe entwickelt und stetig verbessert. Feedback und Anregungen sind jederzeit willkommen:"),
-    "es": dict(nav="Principal", lang="Idioma", overview="Resumen", privacy="Privacidad", terms="Términos",
+    "es": dict(nav="Principal", lang="Idioma", install="Instalar", overview="Resumen", privacy="Privacidad", terms="Términos",
                kofi="Apoya a Lauti en Ko-fi", guides="Guías", other="Más guías",
                footer="Lauti está hecha con mucho cariño y se desarrolla y mejora continuamente. Tus comentarios y sugerencias son siempre bienvenidos:"),
-    "fr": dict(nav="Principal", lang="Langue", overview="Aperçu", privacy="Confidentialité", terms="Conditions",
+    "fr": dict(nav="Principal", lang="Langue", install="Installer", overview="Aperçu", privacy="Confidentialité", terms="Conditions",
                kofi="Soutenir Lauti sur Ko-fi", guides="Guides", other="Autres guides",
                footer="Lauti est conçue avec beaucoup d'amour et s'améliore en continu. Vos retours et suggestions sont toujours les bienvenus :"),
 }
@@ -108,6 +108,7 @@ def render(lang, slug, meta, body, guides, slugs):
   <a class="brand" href="./"><img src="../assets/icon-256.png" alt="">Lauti</a>
   <nav class="main" aria-label="{u["nav"]}">
     <a href="./"{cur("index")}>{u["overview"]}</a>
+    <a href="install.html"{cur("install")}>{u["install"]}</a>
     <a href="privacy.html"{cur("privacy")}>{u["privacy"]}</a>
     <a href="terms.html"{cur("terms")}>{u["terms"]}</a>
   </nav>

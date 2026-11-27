@@ -8,6 +8,13 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://development-lauti.github.io/lauti/fr/"/>
   </url>
   <url>
+    <loc>https://development-lauti.github.io/lauti/en/install.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://development-lauti.github.io/lauti/en/install.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://development-lauti.github.io/lauti/de/install.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://development-lauti.github.io/lauti/es/install.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://development-lauti.github.io/lauti/fr/install.html"/>
+  </url>
+  <url>
     <loc>https://development-lauti.github.io/lauti/en/little-kids.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://development-lauti.github.io/lauti/en/little-kids.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://development-lauti.github.io/lauti/de/little-kids.html"/>
@@ -55,6 +62,13 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://development-lauti.github.io/lauti/de/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://development-lauti.github.io/lauti/es/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://development-lauti.github.io/lauti/fr/"/>
+  </url>
+  <url>
+    <loc>https://development-lauti.github.io/lauti/de/install.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://development-lauti.github.io/lauti/en/install.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://development-lauti.github.io/lauti/de/install.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://development-lauti.github.io/lauti/es/install.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://development-lauti.github.io/lauti/fr/install.html"/>
   </url>
   <url>
     <loc>https://development-lauti.github.io/lauti/de/little-kids.html</loc>
@@ -106,6 +120,13 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://development-lauti.github.io/lauti/fr/"/>
   </url>
   <url>
+    <loc>https://development-lauti.github.io/lauti/es/install.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://development-lauti.github.io/lauti/en/install.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://development-lauti.github.io/lauti/de/install.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://development-lauti.github.io/lauti/es/install.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://development-lauti.github.io/lauti/fr/install.html"/>
+  </url>
+  <url>
     <loc>https://development-lauti.github.io/lauti/es/little-kids.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://development-lauti.github.io/lauti/en/little-kids.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://development-lauti.github.io/lauti/de/little-kids.html"/>
@@ -153,6 +174,13 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://development-lauti.github.io/lauti/de/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://development-lauti.github.io/lauti/es/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://development-lauti.github.io/lauti/fr/"/>
+  </url>
+  <url>
+    <loc>https://development-lauti.github.io/lauti/fr/install.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://development-lauti.github.io/lauti/en/install.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://development-lauti.github.io/lauti/de/install.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://development-lauti.github.io/lauti/es/install.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://development-lauti.github.io/lauti/fr/install.html"/>
   </url>
   <url>
     <loc>https://development-lauti.github.io/lauti/fr/little-kids.html</loc>
