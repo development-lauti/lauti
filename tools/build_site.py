@@ -15,6 +15,7 @@ The placeholder <!-- guides --> in a body is replaced by the tiles of all
 guides of that language, <!-- other-guides --> by links to the other guides.
 Also writes site/sitemap.xml (submit it in Search Console). Run from the repo root: tools/build_site.py
 """
+import hashlib
 import html
 import re
 from pathlib import Path
@@ -43,6 +44,8 @@ UI = {
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
 SITE = ROOT / "site"
+# Changes whenever style.css changes, so browsers never pair new HTML with a cached old stylesheet.
+CSS_VERSION = hashlib.sha256((SITE / "style.css").read_bytes()).hexdigest()[:8]
 
 
 def parse(path):
@@ -101,7 +104,7 @@ def render(lang, slug, meta, body, guides, slugs):
 <meta name="description" content="{html.escape(meta["description"])}">
 <link rel="canonical" href="{page_url(lang, slug)}">
 <link rel="icon" href="../assets/favicon.png">
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../style.css?v={CSS_VERSION}">
 {alt}
 </head>
 <body>
