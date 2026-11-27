@@ -41,7 +41,7 @@ Tick a box and commit after each finished step. Push only where marked. Not depl
 - [x] 6. Spanish pages (+ legal).
 - [x] 7. French pages (+ legal).
 - [x] 8. sitemap.xml, per-page descriptions; link/asset checker `tools/check_site.py` (no robots.txt: only read at the domain root).
-- [ ] 9. Local verification (http.server, all URLs 200, no broken links, 390px + 1280px renders, light/dark) → **push only with user OK** → check Actions run (re-run if deploy-pages flakes) and live URLs → user submits sitemap in Search Console.
+- [x] 9. Local verification (http.server, all URLs 200, no broken links, 390px + 1280px renders, light/dark) → **push only with user OK** → check Actions run (re-run if deploy-pages flakes) and live URLs → user submits sitemap in Search Console.
 
 ## Image layout (decided 2026-11-27)
 - No single tall portrait shots on the pages. Each journey gets 1–2 **landscape storyboards** (2:1, 1600×800 WebP) made by `tools/compose_shots.py`: 2–3 phones side by side in a simple frame, background = blurred darkened shot. Shots keep their 19.5:9 portrait aspect inside.
@@ -59,6 +59,6 @@ Tick a box and commit after each finished step. Push only where marked. Not depl
 
 ## Follow-ups (outside this pass)
 - Store texts also claim per-set "playback order and repeat mode": there is no repeat mode, shuffle is per card.
-- **App bug:** `SubsonicCoverCache.storeLocalCover` races when the same embedded cover is extracted in parallel (both write the same `.part`, the second rename fails → item gets no cover → card shows the placeholder). Happens on import and when adding several tracks of one album. Fix: dedupe in-flight stores per id (like `coverFile`'s `_inFlight`) or unique part names. Screenshot test pre-extracts sequentially as a workaround.
+- **App bug (fixed in 1.0.1+60):** `SubsonicCoverCache.storeLocalCover` raced when the same embedded cover is extracted in parallel (both write the same `.part`, the second rename fails → item gets no cover → card shows the placeholder). Happens on import and when adding several tracks of one album. Fix: dedupe in-flight stores per id (like `coverFile`'s `_inFlight`) or unique part names. Screenshot test pre-extracts sequentially as a workaround.
 - Store texts in `../lauti/fastlane/metadata/android/*/full_description.txt` still say "no screen" and omit coupling/card list.
 - Existing store screenshots show real podcast covers (Die Maus etc.); consider replacing with the demo shots.
