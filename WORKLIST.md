@@ -34,7 +34,7 @@ Tick a box and commit after each finished step. Push only where marked. Not depl
 - [x] 0. Write this worklist; check facts against the app.
 - [x] 1. Demo content generator in `tools/` + scratch clone + window size + prefs backup; import demo sets ("Bedtime", "Car trips", "Big kids").
 - [x] 2. Capture screenshots, English UI: empty set, playlist editor, Kids Mode NFC screen, Kids Mode panel (3 options), card-list Kids Mode (idle + playing), audio-buttons Kids Mode, couple sheet with QR, join/scan screen, coupled set icon / sync snackbar, podcast + music-server sheets, recorder in card list.
-- [ ] 2b. Same shots with German UI (debug language picker in Extras). Restore prefs. Note failed shots here.
+- [x] 2b. Same shots with German UI (+ es, fr UI with English demo content) (debug language picker in Extras). Restore prefs. Note failed shots here.
 - [x] 3. CSS (`.journeys` grid, `.shot` figure) + English index (main flow, `#how-it-works`) + 4 journey pages + tour redirect.
 - [x] 4. English privacy + terms drafts (coupling section, camera, Wi-Fi permissions, Ko-fi/F-Droid, GPL source, last-updated date).
 - [ ] 5. German pages (index, journeys, tour redirect) + German privacy/terms → **STOP: user reviews German legal text.**
