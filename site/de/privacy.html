@@ -8,7 +8,7 @@
 <meta name="description" content="Datenschutzerklärung der Lauti-App.">
 <link rel="canonical" href="https://development-lauti.github.io/lauti/de/privacy.html">
 <link rel="icon" href="../assets/favicon.png">
-<link rel="stylesheet" href="../style.css?v=d19e0228">
+<link rel="stylesheet" href="../style.css?v=11c0e219">
 <link rel="alternate" hreflang="en" href="https://development-lauti.github.io/lauti/en/privacy.html">
 <link rel="alternate" hreflang="de" href="https://development-lauti.github.io/lauti/de/privacy.html">
 <link rel="alternate" hreflang="es" href="https://development-lauti.github.io/lauti/es/privacy.html">
@@ -30,7 +30,7 @@
 </div></header>
 <main><div class="wrap">
 <h1>Datenschutzerklärung für Lauti</h1>
-<p>Stand: 27. November 2026</p>
+<p>Stand: 1. Dezember 2026</p>
 <p>Diese Datenschutzerklärung informiert Sie darüber, welche Daten bei der Nutzung der App <strong>Lauti</strong> verarbeitet werden und wie damit umgegangen wird.</p>
 <h2>1. Verantwortlicher</h2>
 <p>E-Mail: <a href="mailto:development.lauti@gmail.com">development.lauti@gmail.com</a></p>
@@ -41,7 +41,6 @@
   <li>Namen und Beschreibungen von Kartensets sowie deren Einstellungen (z. B. maximale Lautstärke, Bedienung im Kindermodus, Wiedergabereihenfolge)</li>
   <li>NFC-Karten-Kennungen (technische UID der Karte, z. B. <code>aa:bb:cc:dd</code>) und die ihnen zugeordneten Titel/Symbole</li>
   <li>Wiedergabelisten und die darin enthaltenen Medieneinträge (Pfade zu lokalen Audiodateien, RSS-Feed-URLs, Titel von Musikserver-Tracks sowie Verweise auf zugehörige Titelbilder)</li>
-  <li>von Ihnen aufgenommene Sprachnachrichten (siehe Abschnitt 5)</li>
   <li>der Wiedergabeverlauf der letzten 200 abgespielten Listen</li>
   <li>einfache Nutzungszähler (Gesamtzahl der abgespielten Karten, gesamte Wiedergabedauer und die Summe freiwillig gespendeter Beträge), die ausschließlich in der App angezeigt werden</li>
   <li>das vierstellige Eltern-Passwort zum Verlassen des Kindermodus sowie App-Einstellungen (z. B. Fortschritt der Einführung, Option „Songs auf dem Gerät behalten“, optionale Bildschirmsperre des Kindermodus), jeweils gespeichert über <code>shared_preferences</code> auf dem Gerät</li>
@@ -53,20 +52,20 @@
 <p>Lauti nutzt die NFC-Schnittstelle Ihres Geräts, um NFC-Karten/-Tags zu erkennen. Dabei wird ausschließlich die technische Seriennummer (UID) des Tags ausgelesen und lokal einer von Ihnen angelegten Wiedergabeliste zugeordnet. Es werden keine personenbezogenen Daten auf den Tags gespeichert oder von diesen gelesen, und die UID wird nicht an Server Dritter oder des Anbieters übertragen.</p>
 <h2>4. Zugriff auf lokale Mediendateien</h2>
 <p>Um eigene Audiodateien (z. B. Hörspiele) einer Wiedergabeliste hinzuzufügen, benötigt die App Zugriff auf den lokalen Speicher bzw. die Mediathek Ihres Geräts (Android-Berechtigungen <code>READ_MEDIA_AUDIO</code> / <code>READ_EXTERNAL_STORAGE</code>). Die ausgewählten Dateien werden ausschließlich lokal abgespielt; es findet kein Upload dieser Dateien statt. Enthält eine Datei ein eingebettetes Titelbild, liest die App es aus und speichert eine Kopie lokal, um es auf der Karte anzuzeigen.</p>
-<h2>5. Mikrofon und Sprachaufnahmen</h2>
-<p>Für den Medientyp „Aufnahme“ (Sprachnachrichten) benötigt die App die Berechtigung <code>RECORD_AUDIO</code>. Eine Aufnahme wird ausschließlich dann gestartet, wenn sie im Kindermodus ausdrücklich über die Aufnahme-Taste ausgelöst wird (diese ist nur sichtbar, wenn die Audiosteuerung des Sets aktiviert ist). Die Aufnahme wird <strong>als Datei lokal auf dem Gerät</strong> gespeichert und beim Auflegen der zugehörigen Karte wieder abgespielt. Es findet <strong>keine Übertragung</strong> der Aufnahmen an den Anbieter oder an Dritte statt, und es erfolgt keine Aufnahme im Hintergrund. Aufnahmen können Stimmen von Kindern enthalten; sie werden gelöscht, wenn Sie die zugehörige Karte bzw. den Eintrag löschen oder die App deinstallieren. Die Berechtigung können Sie jederzeit in den Systemeinstellungen entziehen; die übrigen Funktionen der App bleiben davon unberührt.</p>
+<h2>5. Mikrofon</h2>
+<p>Lauti nimmt keinen Ton auf und greift nicht auf das Mikrofon Ihres Geräts zu. Die App fordert die Berechtigung <code>RECORD_AUDIO</code> nicht an.</p>
 <h2>6. Export, Import, Teilen und Koppeln von Sets</h2>
 <h3>6.1 Export und Import</h3>
-<p>Sie können Kartensets als Datei (<code>.lauti</code>, ein Archiv mit Kartendaten, Wiedergabelisten und enthaltenen lokalen Audiodateien bzw. Aufnahmen) exportieren, importieren und über die Teilen-Funktion Ihres Betriebssystems weitergeben. Die Datei wird dabei ausschließlich von Ihnen an das von Ihnen gewählte Ziel (z. B. eine Messenger-App oder einen Cloud-Speicher) übergeben; Lauti selbst überträgt sie nicht an Server. Für die Verarbeitung durch die gewählte Ziel-App gelten deren Datenschutzbestimmungen. Zugangsdaten zu Ihrem Musikserver sind nicht Teil des Exports. Beachten Sie, dass enthaltene Sprachaufnahmen und RSS-Feed-URLs mit weitergegeben werden.</p>
+<p>Sie können Kartensets als Datei (<code>.lauti</code>, ein Archiv mit Kartendaten, Wiedergabelisten und enthaltenen lokalen Audiodateien) exportieren, importieren und über die Teilen-Funktion Ihres Betriebssystems weitergeben. Die Datei wird dabei ausschließlich von Ihnen an das von Ihnen gewählte Ziel (z. B. eine Messenger-App oder einen Cloud-Speicher) übergeben; Lauti selbst überträgt sie nicht an Server. Für die Verarbeitung durch die gewählte Ziel-App gelten deren Datenschutzbestimmungen. Zugangsdaten zu Ihrem Musikserver sind nicht Teil des Exports. Beachten Sie, dass enthaltene Audiodateien und RSS-Feed-URLs mit weitergegeben werden.</p>
 <h3>6.2 Koppeln von Sets zwischen Geräten</h3>
 <p>Sie können ein Set optional mit anderen Geräten koppeln (z. B. dem Handy des anderen Elternteils oder der Großeltern), damit Änderungen abgeglichen werden. Das Koppeln funktioniert <strong>nur im selben lokalen Netzwerk (WLAN)</strong> und direkt zwischen den Geräten; es gibt keinen Server des Anbieters und keine Übertragung über das Internet.</p>
 <ul>
   <li><strong>Kopplung:</strong> Das Gerät, das den Kopplungscode anzeigt, zeigt ihn als QR-Code (oder als Text zum Kopieren). Der Code gilt einmalig und nur, solange er angezeigt wird. Ein Beitritt erfordert Ihre ausdrückliche Zustimmung auf dem anzeigenden Gerät. Zum Scannen des Codes nutzt die App die Kamera des Geräts (Berechtigung <code>CAMERA</code>); das Bild wird nur auf dem Gerät verarbeitet und weder gespeichert noch übertragen. Sie können den Code stattdessen auch einfügen.</li>
   <li><strong>Erkennung und Übertragung:</strong> Solange die App geöffnet ist und ein Set gekoppelt ist (oder ein Beitritt läuft), betreibt die App einen kleinen Server im lokalen Netzwerk und macht sich dort per mDNS/DNS-SD bekannt (Dienst <code>_lauti._tcp</code>, mit einer zufälligen Gerätekennung). Dafür nutzt sie die Berechtigungen <code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>, <code>ACCESS_WIFI_STATE</code> und <code>CHANGE_WIFI_MULTICAST_STATE</code>. Andere Geräte im selben Netzwerk können diese Bekanntmachung sehen; Inhalte werden nur mit zugelassenen Geräten ausgetauscht.</li>
-  <li><strong>Übertragene Daten:</strong> die Einstellungen des Sets, Kartenkennungen (UIDs), Namen und Einträge der Wiedergabelisten, enthaltene Audiodateien und Sprachaufnahmen sowie aus lokalen Dateien ausgelesene Titelbilder. Alles wird <strong>Ende-zu-Ende-verschlüsselt</strong> mit einem Schlüssel, den nur die gekoppelten Geräte kennen. Songs von einem Musikserver werden nicht übertragen; jedes Gerät lädt sie von seinem eigenen Server. Wiedergabezähler und Verlauf werden nicht übertragen.</li>
+  <li><strong>Übertragene Daten:</strong> die Einstellungen des Sets, Kartenkennungen (UIDs), Namen und Einträge der Wiedergabelisten, enthaltene Audiodateien sowie aus lokalen Dateien ausgelesene Titelbilder. Alles wird <strong>Ende-zu-Ende-verschlüsselt</strong> mit einem Schlüssel, den nur die gekoppelten Geräte kennen. Songs von einem Musikserver werden nicht übertragen; jedes Gerät lädt sie von seinem eigenen Server. Wiedergabezähler und Verlauf werden nicht übertragen.</li>
   <li><strong>Beenden:</strong> „Entkoppeln“ beendet den Austausch; das Set bleibt auf dem Gerät. Die übrigen Geräte wechseln zu einem neuen Schlüssel.</li>
 </ul>
-<p>Gekoppelte Geräte können das gekoppelte Set einschließlich seiner Sprachaufnahmen sehen und ändern. Koppeln Sie nur mit Geräten von Personen, denen Sie vertrauen.</p>
+<p>Gekoppelte Geräte können das gekoppelte Set einschließlich seiner Audiodateien sehen und ändern. Koppeln Sie nur mit Geräten von Personen, denen Sie vertrauen.</p>
 <h2>7. Internetverbindungen</h2>
 <p>Die App benötigt die Berechtigung <code>INTERNET</code>, die ausschließlich für die folgenden, von Ihnen selbst konfigurierten bzw. ausgelösten Funktionen sowie für das Koppeln von Sets im lokalen Netzwerk (Abschnitt 6.2) genutzt wird. Der Anbieter der App selbst betreibt keinen Server, an den App-Daten übermittelt werden, und es kommen keine Analyse-, Tracking- oder Werbedienste zum Einsatz.</p>
 <h3>7.1 RSS-/Podcast-Feeds</h3>
@@ -88,16 +87,18 @@
 <h2>9. Keine Analyse-, Tracking- oder Werbedienste</h2>
 <p>Lauti bindet keine Analyse-Tools (z. B. Google Analytics, Firebase), keine Crash-Reporting-Dienste und keine Werbenetzwerke ein. Es findet kein Tracking Ihres Nutzungsverhaltens statt. Die in Abschnitt 2 genannten Nutzungszähler verbleiben ausschließlich auf Ihrem Gerät.</p>
 <h2>10. Nutzung durch Kinder (Kindermodus)</h2>
-<p>Der Kindermodus ist so gestaltet, dass Kinder ausschließlich NFC-Karten scannen und Wiedergabelisten abspielen (sowie, falls von den Eltern aktiviert, Sprachnachrichten aufnehmen) können; eine Bedienung der Geräteeinstellungen oder das Verlassen des Modus ist nur über ein von den Eltern festgelegtes Passwort möglich. Im Kindermodus werden <strong>keine zusätzlichen Daten</strong> über das Kind erhoben oder an Dritte übermittelt; Sprachaufnahmen verbleiben lokal auf dem Gerät (Abschnitt 5). Es werden keine Werbe- oder Trackingdienste eingeblendet.</p>
+<p>Der Kindermodus ist so gestaltet, dass Kinder ausschließlich NFC-Karten scannen und Wiedergabelisten abspielen können; eine Bedienung der Geräteeinstellungen oder das Verlassen des Modus ist nur über ein von den Eltern festgelegtes Passwort möglich. Im Kindermodus werden <strong>keine zusätzlichen Daten</strong> über das Kind erhoben oder an Dritte übermittelt. Es werden keine Werbe- oder Trackingdienste eingeblendet.</p>
 <h2>11. Speicherdauer und Löschung</h2>
-<p>Die in Abschnitt 2 genannten Daten werden gespeichert, bis Sie sie manuell löschen (z. B. einzelne Karten, Sets, Aufnahmen oder den Verlauf) oder die App deinstallieren bzw. deren Daten über die Systemeinstellungen zurücksetzen. Der Wiedergabeverlauf wird zusätzlich automatisch auf die letzten 200 Einträge begrenzt.</p>
+<p>Die in Abschnitt 2 genannten Daten werden gespeichert, bis Sie sie manuell löschen (z. B. einzelne Karten, Sets oder den Verlauf) oder die App deinstallieren bzw. deren Daten über die Systemeinstellungen zurücksetzen. Der Wiedergabeverlauf wird zusätzlich automatisch auf die letzten 200 Einträge begrenzt.</p>
 <h2>12. Ihre Rechte</h2>
 <p>Da alle personenbezogenen bzw. nutzungsbezogenen Daten ausschließlich lokal auf Ihrem Gerät gespeichert werden, haben Sie jederzeit vollen Zugriff auf und volle Kontrolle über diese Daten direkt in der App bzw. über die Einstellungen Ihres Betriebssystems. Unabhängig davon stehen Ihnen nach der DSGVO grundsätzlich folgende Rechte zu, soweit personenbezogene Daten betroffen sind: Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16 DSGVO), Löschung (Art. 17 DSGVO), Einschränkung der Verarbeitung (Art. 18 DSGVO), Datenübertragbarkeit (Art. 20 DSGVO) sowie Widerspruch (Art. 21 DSGVO). Für Anfragen wenden Sie sich an die in Abschnitt 1 genannte Kontaktadresse. Zudem besteht ein Beschwerderecht bei einer Datenschutzaufsichtsbehörde.</p>
 <h2>13. Datensicherheit</h2>
 <p>Da sämtliche App-Daten lokal auf Ihrem Gerät verbleiben, hängt deren Schutz maßgeblich von der Absicherung Ihres Geräts ab (z. B. Bildschirmsperre). Bei Verbindungen zu einem selbst konfigurierten Musikserver empfehlen wir die Nutzung einer verschlüsselten Verbindung (HTTPS).</p>
-<h2>14. Änderungen dieser Datenschutzerklärung</h2>
+<h2>14. Videos auf dieser Website (YouTube)</h2>
+<p>Auf einigen Seiten dieser Website ist ein Video von YouTube eingebettet (Anbieter: Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland). Beim Aufruf der Seite wird nur ein Vorschaubild von dieser Website selbst geladen; dabei wird <strong>keine Verbindung zu YouTube oder Google</strong> hergestellt. Erst wenn Sie auf das Video klicken, wird der YouTube-Player im erweiterten Datenschutzmodus (<code>youtube-nocookie.com</code>) geladen. Dabei werden Daten wie Ihre IP-Adresse, Angaben zu Browser und Gerät sowie die aufgerufene Seite an YouTube übertragen; YouTube kann Cookies oder ähnliche Technologien einsetzen und Daten auch in die USA übermitteln. Rechtsgrundlage ist Ihre Einwilligung durch das Anklicken des Videos (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Spielen Sie das Video nicht ab, werden keine Daten an YouTube übertragen. Weitere Informationen finden Sie in der <a href="https://policies.google.com/privacy" rel="noopener">Datenschutzerklärung von Google</a>.</p>
+<h2>15. Änderungen dieser Datenschutzerklärung</h2>
 <p>Diese Datenschutzerklärung kann bei Weiterentwicklung der App oder bei Änderungen rechtlicher Vorgaben angepasst werden. Die jeweils aktuelle Fassung finden Sie in der App bzw. auf der zugehörigen Store-Seite.</p>
-<h2>15. Kontakt</h2>
+<h2>16. Kontakt</h2>
 <p>Bei Fragen zum Datenschutz wenden Sie sich bitte an: <a href="mailto:development.lauti@gmail.com">development.lauti@gmail.com</a></p>
 </div></main>
 <footer class="site"><div class="wrap">

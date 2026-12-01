@@ -86,6 +86,11 @@ figure.shots { margin: 1.5rem 0 2rem; }
 figure.shots img { display: block; width: 100%; border-radius: 14px; border: 1px solid var(--border); }
 figure.shots figcaption { color: var(--muted); font-size: .9rem; margin-top: .5rem; text-align: center; }
 
+/* Click-to-play YouTube video: a local poster until clicked (iframe srcdoc), then youtube-nocookie */
+figure.video { margin: 1.5rem 0 2rem; }
+figure.video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--border); border-radius: 14px; background: #000; }
+figure.video figcaption { color: var(--muted); font-size: .9rem; margin-top: .5rem; text-align: center; }
+
 ol.flow { padding-left: 1.3rem; }
 ol.flow li { margin-bottom: .4rem; }
 nav.more { border-top: 1px solid var(--border); margin-top: 2.5rem; }

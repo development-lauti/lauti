@@ -28,7 +28,7 @@ Tick a box and commit after each finished step. Push only where marked. Not depl
 - Back up `shared_preferences.json` (com.example.lauti; maybe in a snap sandbox) before, restore after. Check where Linux stores app documents/audio and clean up.
 - Demo content: original covers drawn with ImageMagick (no real shows/logos), generated tones via ffmpeg with titles, one with embedded cover. Generator in `tools/` (this repo, not deployed).
 - Capture: Flutter integration test in the scratch clone (`integration_test/site_shots_test.dart`) drives the real app on Linux by widget text, imports the demo sets with `LautiImporter.importSet`, sets `DebugLocale.locale`, and renders shots from a `RepaintBoundary` around `LautiApp` (sheets/dialogs included). Fake `PathProviderPlatform` + `SharedPreferences.setMockInitialValues` keep `~/Documents` and real prefs untouched.
-- **Shots are always portrait, phone aspect:** `tester.view.physicalSize = 1080×2340`, `devicePixelRatio = 2.625` (logical 411×891, 19.5:9); the runner window in the clone is also set to 411×891. The test asserts every PNG is 1080×2340 (fails otherwise). For the site they're downscaled to 540×1170 PNG/WebP ≤ ~120 KB into `site/assets/shots/{en,de}/`.
+- (Old pipeline) **Shots are always portrait, phone aspect:** `tester.view.physicalSize = 1080×2340`, `devicePixelRatio = 2.625` (logical 411×891, 19.5:9); the runner window in the clone is also set to 411×891. The test asserts every PNG is 1080×2340 (fails otherwise). For the site they're downscaled to 540×1170 PNG/WebP ≤ ~120 KB into `site/assets/shots/{en,de}/`.
 
 ## Steps
 - [x] 0. Write this worklist; check facts against the app.
@@ -49,7 +49,7 @@ Tick a box and commit after each finished step. Push only where marked. Not depl
 
 ## How to rebuild
 - Pages: edit `content/{lang}/*.html`, then `python3 tools/build_site.py` (writes `site/{lang}/*.html` + `site/sitemap.xml`). Never edit `site/{lang}/*.html` by hand (except `tour.html` redirects).
-- Shots: scratch clone of `../lauti` + `integration_test/site_shots_test.dart` (kept in the session scratchpad; copy into `tools/` if it should survive), then `python3 tools/make_storyboards.py <shots dir>`.
+- Shots (since 2026-12-01): taken from the app's journey recordings, so a re-record refreshes the site too. In `../lauti`: `LAUTI_VIDEO_LANG=<lang> scripts/record_journey.sh <journey>` for kids_mode, kids_controls, own_audio, several_phones (see `../lauti/docs/VIDEOS.md`). Then `python3 tools/shots_from_recordings.py <shots dir> [lang …]` (frame = mark + offset, table `SHOTS`) and `python3 tools/make_storyboards.py <shots dir> [lang …]` (table `BOARDS`). The old `site_shots_test.dart` is gone.
 
 ## Review points for the user (legal, step 5)
 - Terms §3 used to forbid modifying/redistributing: conflicts with GPL-3.0-or-later. Draft now defers to the GPL.
